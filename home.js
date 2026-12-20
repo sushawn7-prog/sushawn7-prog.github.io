@@ -20,7 +20,14 @@ function floatIn(){
   motion.addEventListener('change',cancel,{once:true});
   animation.onfinish=()=>motion.removeEventListener('change',cancel);
 }
-floatIn();
+introDone.then(floatIn);
+// 悬停暂停微风，用一次逆变换让卡片回到原有的水平悬浮位置。
+$('.arrival').addEventListener('pointerenter',()=>{
+  if(!matchMedia('(hover:hover)').matches)return;
+  const matrix=getComputedStyle($('.breeze')).transform;
+  const inverse=matrix==='none' ? '' : new DOMMatrix(matrix).inverse().toString();
+  $('.hold').style.setProperty('--level',inverse+' translateY(-7px)');
+});
 
 // 每次点击独立生成一组错落的拟声词，连续点击只重播字标自身的脉冲。
 const trigger=$('.title-trigger'), effects=$('.effects');
@@ -124,22 +131,35 @@ function drawRoad(){
   </g>
   ${rail(761,114,1)}${rail(2290,2606,-1)}`;
 }
-const roadSize=new ResizeObserver(drawRoad);
-[scene,hero,junction].forEach(element=>roadSize.observe(element));
-drawRoad();
-let queued=false;
+// 仅在尺寸变化时测量路口和站牌，滚动帧只读取滚动位置。
+const stops=$$('.stop'), navLinks=$$('.navbar nav a');
+const sections=stops.map(stop=>({stop,href:stop.querySelector('a').href}));
+let queued=false, endY=Infinity, current, previousDrift;
+const roadSize=new ResizeObserver(entries=>{
+  if(entries.some(({target})=>target===scene || target===hero || target===junction))drawRoad();
+  measure();
+});
+[scene,hero,junction,$('.route'),...stops].forEach(element=>roadSize.observe(element));
+function measure(){
+  const offset=scrollY-innerHeight*.4;
+  for(const section of sections)section.start=section.stop.getBoundingClientRect().top+offset;
+  endY=document.documentElement.scrollHeight-innerHeight-2;
+  schedule();
+}
 function sync(){
   queued=false;
-  sky.style.setProperty('--drift',motion.matches?'0px':Math.min(scrollY*.09,48)+'px');
+  const y=scrollY, drift=motion.matches?0:Math.min(y*.09,48);
+  if(drift!==previousDrift){
+    sky.style.transform=`translate3d(0,${drift}px,0)`;
+    previousDrift=drift;
+  }
   // 滚动仅改变下划线，导航本身始终指向独立页面。
-  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
-  const active=atEnd?stops.at(-1):stops.findLast(stop=>stop.getBoundingClientRect().top<innerHeight*.4);
-  const destination=active?.querySelector('a').href;
-  for(const link of navLinks)link.classList.toggle('in-view',link.href===destination);
+  const active=y>=endY?sections.at(-1):sections.findLast(section=>section.start<y);
+  if(active===current)return;
+  current=active;
+  for(const link of navLinks)link.classList.toggle('in-view',link.href===active?.href);
 }
-const stops=$$('.stop'), navLinks=$$('.navbar nav a');
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
 addEventListener('scroll',schedule,{passive:true});
-addEventListener('resize',schedule);
+addEventListener('resize',measure);
 motion.addEventListener('change',schedule);
-sync();

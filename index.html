@@ -6,13 +6,69 @@
   <meta name="theme-color" content="#83bee3">
   <title>小镇公路 · SUBSITE · Su shawn</title>
   <link rel="icon" href="./assets/sprout.svg">
-  <link rel="preload" href="./assets/town.jpg" as="image">
-  <link rel="stylesheet" href="./common.css">
-  <link rel="stylesheet" href="./home.css">
-  <script defer src="./common.js"></script>
-  <script defer src="./home.js"></script>
+  <link rel="preload" href="./assets/town.webp" as="image" fetchpriority="high">
+  <style>body{background-color:#77b7df}</style>
+  <link rel="stylesheet" href="./common.css?v=6">
+  <link rel="stylesheet" href="./home.css?v=6">
+  <script defer src="./common.js?v=6"></script>
+  <script defer src="./home.js?v=6"></script>
 </head>
 <body id="top" class="index">
+  <dialog id="town-intro" aria-labelledby="travel-note">
+    <div class="travel">
+      <p id="travel-note" role="status">正在前往 <strong>SUBSITE</strong> 小镇…</p>
+      <div class="meter" aria-hidden="true"><i></i></div>
+    </div>
+    <button type="button" autofocus>跳过 <span aria-hidden="true">↗</span></button>
+  </dialog>
+  <script>
+    // 遮罩独立于延迟加载的脚本，即使它们下载慢，按钮和超时仍可用。
+    const introDone = new Promise(done=>{
+      const intro=document.getElementById('town-intro');
+      const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+      const key='subsite_intro_seen';
+      try {
+        if(sessionStorage.getItem(key))return done();
+        sessionStorage.setItem(key,'1');
+      } catch { return done(); }
+      const returning=location.hash==='#hero-nav' ||
+        ['experience','projects','social'].some(name=>document.referrer===new URL('./'+name+'.html',location.href).href);
+      if(returning || reduce.matches || !intro.showModal)return done();
+
+      intro.showModal();
+      let fading=false;
+      const limit=setTimeout(closeIntro,2500);
+      const fadeDeadline=setTimeout(finish,2180);
+      function closeIntro(){
+        if(!intro.open)return;
+        clearTimeout(limit);
+        clearTimeout(fadeDeadline);
+        reduce.removeEventListener('change',closeIntro);
+        intro.close();
+        done();
+      }
+      function finish(){
+        if(fading || !intro.open)return;
+        fading=true;
+        intro.classList.add('ready');
+        intro.addEventListener('transitionend',event=>{
+          if(event.target===intro && event.propertyName==='opacity')closeIntro();
+        });
+        setTimeout(closeIntro,360);
+      }
+      intro.querySelector('button').onclick=closeIntro;
+      intro.oncancel=closeIntro;
+      reduce.addEventListener('change',closeIntro);
+      requestAnimationFrame(()=>intro.classList.add('moving'));
+      // 复用同一条 preload，请求及解码完成后才让进度条走到终点。
+      const town=new Image();
+      town.decoding='async';
+      town.fetchPriority='high';
+      town.src=document.querySelector('link[rel="preload"][as="image"]').href;
+      // 命中缓存时也保留首次绘制，避免直接跳到透明状态。
+      town.decode().then(()=>requestAnimationFrame(()=>requestAnimationFrame(finish)),finish);
+    });
+  </script>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="flip" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 0-16-5L3 9m0-6v6h6m-6 4a9 9 0 0 0 16 5l2-3m0 6v-6h-6"/></symbol>
     <!-- 共用的漫画字形与排线，不依赖日文字体。 -->
@@ -45,7 +101,7 @@
   </svg>
   <header class="navbar">
     <a class="brand" href="#home" aria-label="SUBSITE，点击触发漫画特效">
-      <img src="./assets/sunrise.svg" width="38" alt="">
+      <img src="./assets/sunrise.svg" width="38" alt="" decoding="async">
       <span>SUBSITE</span>
     </a>
     <nav aria-label="主导航">
@@ -54,7 +110,7 @@
     <div class="actions">
       <!-- 联系弹窗共用此 GitHub 主页地址。 -->
       <a class="github" aria-label="GitHub 主页（新窗口打开）" href="https://github.com/sushawn7-prog" target="_blank" rel="noopener noreferrer">
-        <img src="./assets/github.svg" width="25" alt="">
+        <img src="./assets/github.svg" width="25" alt="" decoding="async">
       </a>
       <button class="contact" aria-haspopup="dialog">联系我</button>
     </div>
@@ -89,7 +145,7 @@
                 <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  8 0 -8 1 .55"/>
               </filter>
             </defs>
-            <image href="./assets/town.jpg" width="2720" height="1530" clip-path="url(#lettering)" filter="url(#sky-key)"/>
+            <image decoding="async" href="./assets/town.webp" width="2720" height="1530" clip-path="url(#lettering)" filter="url(#sky-key)"/>
           </svg>
           </button>
           <span class="effects" aria-hidden="true"></span>
@@ -105,7 +161,7 @@
               <div class="id-head"><strong>ID-CARD</strong><span>个人介绍卡</span><code>NO. 024-8891-CAT</code></div>
               <div class="identity">
                 <button class="avatar" aria-label="戳一戳小绿" title="戳一戳我！">
-                  <img src="./assets/avatar.webp" alt="" width="140" height="140">
+                  <img src="./assets/avatar.webp" alt="" width="140" height="140" decoding="async">
                   <span>PROFILE</span>
                 </button>
                 <!-- 替换下列个人资料 -->
@@ -230,7 +286,7 @@
         </div>
         <div class="previews">
           <a href="./projects.html" class="preview panel">
-            <img class="cover" src="./assets/motor.svg" width="460" height="295" alt="">
+            <img class="cover" src="./assets/motor.svg" width="460" height="295" alt="" loading="lazy" decoding="async">
             <div class="info">
               <small class="eyebrow">FOC · PMSM</small>
               <h3>电机里的旋转磁场</h3>
@@ -238,7 +294,7 @@
             </div>
           </a>
           <a href="./projects.html" class="preview panel">
-            <img class="cover" src="./assets/board.svg" width="460" height="295" alt="">
+            <img class="cover" src="./assets/board.svg" width="460" height="295" alt="" loading="lazy" decoding="async">
             <div class="info">
               <small class="eyebrow">BUCK-BOOST · LM5175</small>
               <h3>桌面的恒流电源</h3>
@@ -246,7 +302,7 @@
             </div>
           </a>
           <a href="./projects.html" class="preview panel">
-            <img class="cover" src="./assets/rover.svg" width="460" height="295" alt="">
+            <img class="cover" src="./assets/rover.svg" width="460" height="295" alt="" loading="lazy" decoding="async">
             <div class="info">
               <small class="eyebrow">STM32 · C</small>
               <h3>全向轮小车手记</h3>

@@ -4,7 +4,7 @@ footer{margin-block:auto 0}
 main{position:relative;isolation:isolate;overflow:clip}
 .scene{
   width:100%;height:var(--scene-h);
-  background-image:var(--art);background-size:cover;background-position:center bottom;background-repeat:no-repeat;
+  background:var(--scene-color) var(--art) center bottom/cover no-repeat;
   mask-image:linear-gradient(black var(--fade),transparent 100%);
 }
 .chapter{position:relative;width:var(--measure);margin:var(--gap) auto 0;padding-bottom:clamp(52px,6vw,94px)}
@@ -28,8 +28,8 @@ h2 small{font-size:.6em;letter-spacing:.01em}
 
 /* 海面与深海 */
 .experience{
-  --art:url("./assets/ocean-bg.webp");--fade:85%;--ground:#102445;
-  background:linear-gradient(#1E467D var(--scene-h),#16335E calc(50% + var(--scene-h) / 2),#102445);
+  --art:url("./assets/ocean-bg.webp");--fade:85%;--ground:#102445;--scene-color:#8cb2cb;
+  background:#1E467D linear-gradient(#1E467D var(--scene-h),#16335E calc(50% + var(--scene-h) / 2),#102445);
 }
 .experience .chapter,.experience footer{max-width:820px}
 .experience main::before,.experience main::after{content:"";position:absolute;inset:calc(var(--scene-h) * .84) 0 0;pointer-events:none}
@@ -49,7 +49,7 @@ h2 small{font-size:.6em;letter-spacing:.01em}
 .soon p{margin-top:15px;font-size:clamp(14px,1.4vw,18px)}
 
 /* 小巷的路面与错缝砖 */
-.projects{--art:url("./assets/alley-bg.webp");--fade:90%;--ground:#AC7A5E;position:relative;isolation:isolate}
+.projects{--art:url("./assets/alley-bg.webp");--fade:90%;--ground:#AC7A5E;--scene-color:#8e7f73;position:relative;isolation:isolate}
 .projects::before{
   content:"";position:absolute;inset:calc(var(--scene-h) * .88) 0 0;z-index:-1;
   background:linear-gradient(transparent,#33180869),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%22232%22%20viewBox%3D%220%200%20520%20232%22%3E%3Cg%20stroke%3D%22%23452b24%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke-width%3D%221.8%22%20d%3D%22M0%201h110l92%201%2086-1%20154%201%2078-1M0%2057l107%202%2097-1%20203-2%20113%201M0%20115l148-1%2094%202%20167-2%20111%201M0%20173l78-2%20223%202%20146%201%2073-1M49%201l-4%2032-5%2024M309%202l4%2054M169%2059l-6%2054m261-56%205%2057M31%20115l-9%2057m262-56%202%2056m-143%200-5%2060m262-58%205%2058%22%2F%3E%3Cpath%20d%3D%22M93%204l99%201m-149%202-4%2028m102%2022%2053-2m112-38%202%2033%2038%203m-175%2017-3%2030m257-21%203%2031h30M38%2082l9-4m-3%205%208-4m-8%2091%2067-1m174-22%204%2022%2078%201m-230%209-4%2032m221-103%2032-1m-89%2081-9%206m16-6-6%205m179-35%2016-1m-320-9%206-4m-3%206%2010-7M43%20222l63%202m363-24%2016-2%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23ffdbac%22%20opacity%3D%22.3%22%20d%3D%22M52%204l195%202L63%209Zm126%2058%20112-1-105%205zm113%2058%20165-2-123%206zm-269%2056%20109-1-10%205z%22%2F%3E%3Cpath%20fill%3D%22%2333180e%22%20opacity%3D%22.11%22%20d%3D%22M169%2059l255-2%205%2057-266-1ZM22%20173l121-1-5%2060H0v-59Zm378%201%20120-1v59H405Z%22%2F%3E%3C%2Fsvg%3E");
@@ -81,7 +81,7 @@ h2 small{font-size:.6em;letter-spacing:.01em}
 .card--wip .read:hover{box-shadow:var(--small-shadow)}
 
 /* 金色漩涡的中心留给标题，边缘云带跟随手账长度延续。 */
-.social{--art:url("./assets/sky-bg.webp");--fade:92%;--ground:#B38D24;position:relative;isolation:isolate}
+.social{--art:url("./assets/sky-bg.webp");--fade:92%;--ground:#B38D24;--scene-color:#b58c1e;position:relative;isolation:isolate}
 .social::before,.social::after{
   content:"";position:absolute;z-index:-1;inset:calc(var(--scene-h) * .86) auto 0 0;
   width:25%;background:url("./assets/cloud.svg") left top / 100% clamp(360px,32vw,560px) repeat-y;

@@ -1,14 +1,42 @@
 .index{--sky:#77b7df;--haze:#b8dbec;--scene:max(100vw,min(154vw,130svh));background:var(--sky)}
+/* 只在首次进入首页时显示，纸张、墨线和硬阴影沿用手账配色。 */
+#town-intro{
+  position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+  border:0;background:var(--paper);overflow:hidden;touch-action:none;
+}
+#town-intro[open]{display:grid;place-items:center}
+html:has(#town-intro[open]){scrollbar-gutter:stable}
+#town-intro::backdrop{background:transparent}
+#town-intro[open]~main .arrival{visibility:hidden}
+#town-intro[open]~main .breeze{animation-play-state:paused}
+#town-intro .travel{width:min(76vw,354px);transform:rotate(-2deg);text-align:center}
+#travel-note{font:900 clamp(19px,5vw,26px)/1.5 var(--hand)}
+#travel-note strong{font:italic 900 1.02em var(--display);letter-spacing:-.055em;-webkit-text-stroke:.7px}
+.meter{margin-top:16px;padding:3px;height:27px;background:#fffdf2;border:3px solid;border-radius:7px;box-shadow:var(--shadow)}
+.meter i{
+  display:block;height:100%;border-radius:2px;transform-origin:left;transform:scaleX(.06);
+  background:repeating-linear-gradient(-55deg,var(--lemon) 0 13px,#ffdf83 13px 17px);
+  transition:transform 2.4s cubic-bezier(.05,.65,.2,1)
+}
+.moving .meter i{transform:scaleX(.9)}
+.ready .meter i{transform:scaleX(1);transition-duration:.12s}
+#town-intro.ready{opacity:0;transition:opacity .18s .12s ease-out}
+#town-intro button{
+  position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:max(6vw,env(safe-area-inset-right));
+  padding:10px 16px;font:700 17px var(--hand);border:2px solid;border-radius:99px;box-shadow:var(--small-shadow)
+}
+#town-intro button:hover{transform:translateY(-2px)}
+#town-intro button:focus-visible{outline:2px dashed var(--teal);outline-offset:5px}
 .directions,.directions a,.turn,.id-head,.id-foot{display:flex;align-items:center}
 /* 小镇景深。公路始终固定在首屏底边，只有云朵层产生视差。 */
 main{overflow-x:clip}
-.hero{--headroom:24px;padding-top:var(--headroom);height:100vh;height:100svh;min-height:600px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--sky),#86c3e5 34%,var(--haze) 72%)}
+.hero{--headroom:24px;padding-top:var(--headroom);height:100vh;height:100svh;min-height:600px;position:relative;isolation:isolate;overflow:hidden;background:var(--sky) linear-gradient(var(--sky),#86c3e5 34%,var(--haze) 72%)}
 .sky,.landscape{position:absolute;pointer-events:none;z-index:-2}
-.sky{inset:0;transform:translateY(var(--drift,0px))}
+.sky{inset:0;transform:translate3d(0,0,0)}
 .clouds{position:absolute;top:1%;width:100%;height:auto}
-.sun{position:absolute;left:85.5%;top:21%;width:clamp(116px,16vw,340px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:url(./assets/town.jpg) 92.28% -.22% /625% auto no-repeat;mask-image:radial-gradient(closest-side,#000 34%,transparent 68%)}
+.sun{position:absolute;left:85.5%;top:21%;width:clamp(116px,16vw,340px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:url(./assets/town.webp) 92.28% -.22% /625% auto no-repeat;mask-image:radial-gradient(closest-side,#000 34%,transparent 68%)}
 /* 内嵌蒙版，允许双击本地网页时直接绘制树冠和电线。 */
-.landscape{left:50%;bottom:0;transform:translateX(-50%);width:var(--scene);aspect-ratio:16/9;background:url(./assets/town.jpg) center bottom/cover no-repeat;z-index:-1;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2720 1530' preserveAspectRatio='none'%3E %3Cdefs%3E %3ClinearGradient id='low' x2='0' y2='1'%3E%3Cstop stop-opacity='0'/%3E%3Cstop offset='1'/%3E%3C/linearGradient%3E %3CradialGradient id='edge'%3E%3Cstop offset='.8'/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E %3C/defs%3E %3Cpath d='M0 959H2720V1530H0Z'/%3E %3Cpath fill='url(%23low)' d='M0 892H2720V960H0Z'/%3E %3Cpath d='M0 351l24 14 9-3 18 14 10-7 16 9 9-3 9 18-7 6 12 5-4 12 16 7-4 17 5 9-6 12 9 14-1 15 7 20-4 16 6 11-4 14 8 9-5 23 7 10-5 7 6 19-12 8-28-2-25 30 12 14 9 19 16 22 15 4-5 15 15 6-6 11 12 18-4 12 13 8-3 11 15 3 5 40-7 21 18 60 10 55H0Z'/%3E %3Cg fill='url(%23edge)'%3E%3Cellipse cx='2720' cy='958' rx='660' ry='480'/%3E%3Cellipse cx='2100' cy='950' rx='635' ry='278'/%3E%3C/g%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.landscape{left:50%;bottom:0;transform:translateX(-50%);width:var(--scene);aspect-ratio:16/9;background:url(./assets/town.webp) center bottom/cover no-repeat;z-index:-1;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2720 1530' preserveAspectRatio='none'%3E %3Cdefs%3E %3ClinearGradient id='low' x2='0' y2='1'%3E%3Cstop stop-opacity='0'/%3E%3Cstop offset='1'/%3E%3C/linearGradient%3E %3CradialGradient id='edge'%3E%3Cstop offset='.8'/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E %3C/defs%3E %3Cpath d='M0 959H2720V1530H0Z'/%3E %3Cpath fill='url(%23low)' d='M0 892H2720V960H0Z'/%3E %3Cpath d='M0 351l24 14 9-3 18 14 10-7 16 9 9-3 9 18-7 6 12 5-4 12 16 7-4 17 5 9-6 12 9 14-1 15 7 20-4 16 6 11-4 14 8 9-5 23 7 10-5 7 6 19-12 8-28-2-25 30 12 14 9 19 16 22 15 4-5 15 15 6-6 11 12 18-4 12 13 8-3 11 15 3 5 40-7 21 18 60 10 55H0Z'/%3E %3Cg fill='url(%23edge)'%3E%3Cellipse cx='2720' cy='958' rx='660' ry='480'/%3E%3Cellipse cx='2100' cy='950' rx='635' ry='278'/%3E%3C/g%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
 .swifts{position:absolute;width:6.5vw;top:37%;right:12%;opacity:.87}
 .hero::after{position:absolute;content:"";inset:0;opacity:.062;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='137' height='139'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6 .87' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23g)' d='M0 0h137v139H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
 .hero::after{z-index:-1}
@@ -38,16 +66,18 @@ main{overflow-x:clip}
 .motto::after{left:102%;transform:rotate(-4deg)}
 /* 独立的入场、微风和翻面层，悬停时抵消静态角度。 */
 .arrival{position:absolute;top:max(calc(105px + var(--headroom) + min(10.8vw,18.5svh,190px)),calc(39% + var(--headroom)));left:4.8%;width:min(29vw,51svh,520px);translate:0 -50%;perspective:1400px;container-type:inline-size}
-@property --sway{syntax:"<angle>";inherits:true;initial-value:0deg}
-@property --lift{syntax:"<length>";inherits:true;initial-value:0px}
 .breeze{--rest:-4deg;animation:breeze 7s 2.03s ease-in-out infinite}
-@keyframes breeze{0%,5%,96%,100%{--sway:0deg;--lift:0px}26%,30%{--sway:1.15deg;--lift:-5px}71%,75%{--sway:-.9deg;--lift:3px}}
-.hold{perspective:1250px;transform:translateY(var(--lift)) rotate(var(--rest)) rotate(var(--sway));transition:transform .32s ease-out}
+@keyframes breeze{
+  0%,5%,96%,100%{transform:translateY(0) rotate(0deg)}
+  26%,30%{transform:translateY(-5px) rotate(1.15deg)}
+  71%,75%{transform:translateY(3px) rotate(-.9deg)}
+}
+.hold{perspective:1250px;transform:translateY(0) rotate(var(--rest));transition:transform .32s ease-out}
 .id-card{position:relative;aspect-ratio:1.56;transform-style:preserve-3d;transform:rotateY(var(--flip,0deg));transition:transform .66s cubic-bezier(.18,.75,.23,1)}
 .id-card.turned{--flip:180deg}
 @media(hover:hover){
   .arrival:hover .breeze{animation-play-state:paused}
-  .arrival:hover .hold{transform:translateY(-7px) rotate(0deg) rotate(0deg)}
+  .arrival:hover .hold{transform:var(--level,translateY(-7px))}
 }
 .face{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3.5cqw;overflow:hidden;background:linear-gradient(108deg,#fffdf2f7,#fff9eafa),var(--paper);font-size:3.28cqw}
 .back{transform:rotateY(180deg)}
@@ -130,7 +160,7 @@ dl div:first-child dd{font:bold italic 5.4cqw Georgia,serif}
   .hero{min-height:650px}
   .arrival{left:50%;translate:-50% -50%;top:calc(48% + var(--headroom));width:clamp(270px,min(82vw,40svh),410px)}
   .breeze{--rest:0deg;animation-name:mobile-breeze}
-  @keyframes mobile-breeze{0%,8%,96%,100%{--lift:0px}25%,31%{--lift:-4px}70%,75%{--lift:3px}}
+  @keyframes mobile-breeze{0%,8%,96%,100%{transform:translateY(0)}25%,31%{transform:translateY(-4px)}70%,75%{transform:translateY(3px)}}
   .swifts{width:10vw;top:65%;right:5%}
   .brand-art{top:max(80px,10%);width:clamp(210px,min(70vw,35svh),400px);left:50%}
   .motto{font-size:clamp(12px,1.8svh,18px);margin-top:0;white-space:nowrap}

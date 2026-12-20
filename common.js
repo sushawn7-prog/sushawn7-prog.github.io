@@ -19,7 +19,7 @@ function notify(text){
   toastTimer=setTimeout(()=>toast.classList.remove('visible'),2600);
 }
 
-const dialog=$('dialog');
+const dialog=$('dialog.panel');
 function display(content){
   $('#detail').innerHTML=content;
   dialog.showModal();
@@ -39,3 +39,34 @@ $('.contact').onclick=()=>display(`<div class="detail-body contact-body">
   <!-- 微信或其他社交账号：把下方“暂未公开”替换为真实账号。 -->
   <p>微信 <span>暂未公开</span></p>
 </div>`);
+
+// 只预取站内明确对应的页面和场景。导航、首页按钮和触摸事件共用去重集合。
+const scenes = new Map([
+  ['index.html', 'town.webp'],
+  ['experience.html', 'ocean-bg.webp'],
+  ['projects.html', 'alley-bg.webp'],
+  ['social.html', 'sky-bg.webp']
+]);
+const prefetched = new Set();
+function prefetch(url, type){
+  if(prefetched.has(url))return;
+  prefetched.add(url);
+  const hint=document.createElement('link');
+  hint.rel='prefetch';
+  hint.as=type;
+  hint.href=url;
+  document.head.append(hint);
+}
+function warmPage(event){
+  const link=event.currentTarget;
+  const page=link.getAttribute('href').split('#')[0];
+  const art=scenes.get(page.slice(2));
+  if(!art || link.pathname===location.pathname)return;
+  prefetch(page,'document');
+  prefetch('./assets/'+art,'image');
+}
+for(const link of $$('.navbar a[href^="./"], .directions a, .back-home-special')){
+  link.addEventListener('mouseenter',warmPage);
+  link.addEventListener('touchstart',warmPage,{passive:true});
+  link.addEventListener('focus',warmPage);
+}

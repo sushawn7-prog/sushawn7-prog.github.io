@@ -6,15 +6,16 @@
   <meta name="theme-color" content="#B38D24">
   <title>兴趣社交 · SUBSITE · Su shawn</title>
   <link rel="icon" href="./assets/sprout.svg">
-  <link rel="preload" href="./assets/sky-bg.webp" as="image">
-  <link rel="stylesheet" href="./common.css">
-  <link rel="stylesheet" href="./pages.css">
-  <script defer src="./common.js"></script>
+  <link rel="preload" href="./assets/sky-bg.webp" as="image" fetchpriority="high">
+  <style>body{background-color:#B38D24}</style>
+  <link rel="stylesheet" href="./common.css?v=6">
+  <link rel="stylesheet" href="./pages.css?v=6">
+  <script defer src="./common.js?v=6"></script>
 </head>
 <body id="top" class="social">
   <header class="navbar">
     <a class="brand" href="./index.html" aria-label="SUBSITE，返回主页" title="返回主页">
-      <img src="./assets/sunrise.svg" width="38" alt="">
+      <img src="./assets/sunrise.svg" width="38" alt="" decoding="async">
       <span>SUBSITE</span>
     </a>
     <nav aria-label="主导航">
@@ -23,7 +24,7 @@
     <div class="actions">
       <!-- 联系弹窗共用此 GitHub 主页地址。 -->
       <a class="github" aria-label="GitHub 主页（新窗口打开）" href="https://github.com/sushawn7-prog" target="_blank" rel="noopener noreferrer">
-        <img src="./assets/github.svg" width="25" alt="">
+        <img src="./assets/github.svg" width="25" alt="" decoding="async">
       </a>
       <button class="contact" aria-haspopup="dialog">联系我</button>
     </div>
@@ -90,8 +91,8 @@
             <time datetime="2026-12-19">2026.12.19</time>
             <span>日常</span>
             <p>下山买晚饭，走到一半发现整条街都被晚霞照成了橘子色。回来的时候，路灯刚好亮了。</p>
-            <!-- 可选配图，放入 assets 后取消注释并修改文件名与说明
-            <img src="./assets/sunset.webp" alt="傍晚的街道">
+            <!-- 可选配图，放入 assets 后填写 src 和说明，再取消注释
+            <img alt="傍晚的街道" loading="lazy" decoding="async">
             -->
           </article>
           <!-- 复制到这里为止 -->
@@ -99,7 +100,7 @@
             <time datetime="2026-12-16">2026.12.16</time>
             <span>运动</span>
             <p>今天踢球，难得传出了一脚刚好落在队友脚下的长传。可惜他以为我在射门。</p>
-            <!-- 可选配图 <img src="./assets/football.webp" alt="球场"> -->
+            <!-- 可选配图，填写 src 后启用 <img alt="球场" loading="lazy" decoding="async"> -->
           </article>
         </div>
       </section>
@@ -109,7 +110,7 @@
     <span>© Su shawn · SUBSITE</span>
     <div class="footer-links">
       <a href="./index.html#hero-nav" class="back-home-special">
-        <img src="./assets/back-home-icon.png" width="42" height="56" alt="" loading="lazy" decoding="async">
+        <img src="./assets/back-home-icon.webp" width="42" height="56" alt="" loading="lazy" decoding="async">
         <span>返回首页</span>
       </a>
       <a href="#top">回到顶部 ↑</a>

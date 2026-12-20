@@ -6,16 +6,17 @@
   <meta name="theme-color" content="#AC7A5E">
   <title>项目经历 · SUBSITE · Su shawn</title>
   <link rel="icon" href="./assets/sprout.svg">
-  <link rel="preload" href="./assets/alley-bg.webp" as="image">
-  <link rel="stylesheet" href="./common.css">
-  <link rel="stylesheet" href="./pages.css">
-  <script defer src="./common.js"></script>
-  <script defer src="./projects.js"></script>
+  <link rel="preload" href="./assets/alley-bg.webp" as="image" fetchpriority="high">
+  <style>body{background-color:#AC7A5E}</style>
+  <link rel="stylesheet" href="./common.css?v=6">
+  <link rel="stylesheet" href="./pages.css?v=6">
+  <script defer src="./common.js?v=6"></script>
+  <script defer src="./projects.js?v=6"></script>
 </head>
 <body id="top" class="projects">
   <header class="navbar">
     <a class="brand" href="./index.html" aria-label="SUBSITE，返回主页" title="返回主页">
-      <img src="./assets/sunrise.svg" width="38" alt="">
+      <img src="./assets/sunrise.svg" width="38" alt="" decoding="async">
       <span>SUBSITE</span>
     </a>
     <nav aria-label="主导航">
@@ -24,7 +25,7 @@
     <div class="actions">
       <!-- 联系弹窗共用此 GitHub 主页地址。 -->
       <a class="github" aria-label="GitHub 主页（新窗口打开）" href="https://github.com/sushawn7-prog" target="_blank" rel="noopener noreferrer">
-        <img src="./assets/github.svg" width="25" alt="">
+        <img src="./assets/github.svg" width="25" alt="" decoding="async">
       </a>
       <button class="contact" aria-haspopup="dialog">联系我</button>
     </div>
@@ -44,21 +45,21 @@
         <article class="panel project card--wip" data-category="电机控制">
           <span class="tech">FOC · PMSM</span>
           <h2>电机里的旋转磁场</h2>
-          <img src="./assets/motor.svg" alt="" width="460" height="295">
+          <img src="./assets/motor.svg" alt="" width="460" height="295" loading="lazy" decoding="async">
           <button class="read"><span class="pending">正在施工</span><span class="ready">查看手记 ↗</span></button>
           <template><p>把三相绕组的电流投影到同一个平面，三支箭头合成一支旋转的矢量。再让坐标轴跟着转子走，就能看清 d 轴和 q 轴上的分量。</p></template>
         </article>
         <article class="panel project card--wip" data-category="电力电子">
           <span class="tech">LM5175</span>
           <h2>桌面的恒流电源</h2>
-          <img src="./assets/board.svg" alt="" width="460" height="295">
+          <img src="./assets/board.svg" alt="" width="460" height="295" loading="lazy" decoding="async">
           <button class="read"><span class="pending">正在施工</span><span class="ready">查看手记 ↗</span></button>
           <template><p>从输入保护到四开关功率级，再到采样反馈和辅助供电，沿着电流的路径，看看采样电阻上的压降是怎样反馈给控制器的。</p></template>
         </article>
         <article class="panel project card--wip" data-category="嵌入式">
           <span class="tech">STM32 · C</span>
           <h2>全向轮小车手记</h2>
-          <img src="./assets/rover.svg" alt="" width="460" height="295">
+          <img src="./assets/rover.svg" alt="" width="460" height="295" loading="lazy" decoding="async">
           <button class="read"><span class="pending">正在施工</span><span class="ready">查看手记 ↗</span></button>
           <template><p>把车体的前进速度、横移速度和角速度换算成三台电机的目标转速，再用编码器读出实际转速。先单独检查每个轮子的正方向，再试试让小车平移和原地转弯。</p></template>
         </article>
@@ -69,7 +70,7 @@
     <span>© Su shawn · SUBSITE</span>
     <div class="footer-links">
       <a href="./index.html#hero-nav" class="back-home-special">
-        <img src="./assets/back-home-icon.png" width="42" height="56" alt="" loading="lazy" decoding="async">
+        <img src="./assets/back-home-icon.webp" width="42" height="56" alt="" loading="lazy" decoding="async">
         <span>返回首页</span>
       </a>
       <a href="#top">回到顶部 ↑</a>
