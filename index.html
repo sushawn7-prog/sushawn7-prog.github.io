@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#83bee3">
+  <meta name="description" content="Su shawn 的小镇公路，沿途看看控制工程作品，留一张纸条。">
+  <title>Su shawn · SUBSITE 小镇公路</title>
+  <link rel="icon" href="assets/sprout.svg">
+  <link rel="preload" href="assets/town.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="flip" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 0-16-5L3 9m0-6v6h6m-6 4a9 9 0 0 0 16 5l2-3m0 6v-6h-6"/></symbol>
+    <!-- 共用的漫画字形与排线，不依赖日文字体。 -->
+    <defs>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <rect width="5" height="5" fill="#21152f"/>
+        <path d="M1 0V5" stroke="#724882" stroke-width="1.6"/>
+      </pattern>
+      <path id="kana" d="M7 28 65 19 71 24 94 21 73 90 55 87 0 98 8 71 54 67 62 45 3 56 12 38ZM59 3 74 0 79 18 67 20ZM80 1 95 -2 99 15 88 19Z"/>
+    </defs>
+    <symbol id="rumble" viewBox="-8 -10 120 120">
+      <g stroke-linejoin="round">
+        <use href="#kana" transform="translate(5 6)" stroke="#150e1c" stroke-width="10"/>
+        <use href="#kana" stroke="#fffdf2" stroke-width="12"/>
+        <use href="#kana" fill="url(#hatch)" stroke="#120d1b" stroke-width="3"/>
+      </g>
+    </symbol>
+    <symbol id="hedge" viewBox="0 0 310 152">
+      <ellipse fill="#664238" opacity=".38" cx="152" cy="126" rx="147" ry="15"/>
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#455570" stroke="#292433" stroke-width="4" d="M6 121 21 105Q5 88 31 79L21 61 42 70Q41 45 63 56 61 32 89 36L85 23 98 29Q117 3 130 24 145 6 166 26L179 16 174 34Q210 25 208 58 220 47 233 66L250 53 244 74Q265 64 265 89 287 85 281 107L304 122 272 124Q260 139 237 130L211 137 186 130Q167 149 139 134L107 141 95 132Q68 146 62 129L33 132Z"/>
+        <path fill="#658976" d="m22 103 13-15-8-4 15-4-10-10 15 8q-5-25 19-17-1-26 29-20l-3-11 9 6q15-25 28-7 17-16 33 2l11-6-5 13q43-8 33 29l15-6 15 12 11-11-3 17q24-5 21 16l14-1-14 14-28-9-9 8-10-21-23 4-2-14-18 3-13-18-4 22-13-6-13 23-17-5-6 11-12-18-11 12-16-11-16 14-7-7Z"/>
+        <path fill="#98ae76" d="M44 82Q37 58 69 65 62 40 95 43L104 34Q120 12 129 34 147 14 165 38L177 41 152 46 139 40 124 53 112 47Q92 46 88 62L78 60 73 72 53 69ZM165 65Q178 29 201 56L188 55 182 65 172 61ZM213 72l10 1 10 12 9-4 14 8-14-2-8 8Z"/>
+        <path fill="#38465e" d="m13 117 28-7 21 9 8-16 22 7 13-1 11 14 12-16 11 2 15-16 19 8 13-9 9 20 13-7 7 13 19-6 30 6 15-7-9 11-17 8-21-6-21 9-24-8-23 11-24-6-25 7-23-10-16 5-17-9-28 4Z"/>
+        <path fill="#75976a" stroke="#303042" stroke-width="3" d="M120 136q-17-28-44-31l26 4-12-31q20 9 23 29l13-17-3 22 25-11-17 27M195 131l-20-13 17 4-4-20 14 15 13-24-2 23 13-2-15 18M243 130l14-15 11 4 8-15 17-11-10 18 19-4-19 16"/>
+        <path stroke="#d1d98e" stroke-width="4" fill="none" d="m57 63 7 2m8-14 11-5m21-8 7-6m32-4 9 4m-51 60 6 11m92-49-7-3m22 53-6 11m62-20 6 1"/>
+        <path stroke="#23243b" stroke-width="3" fill="none" d="m37 94 12 5 5-7m34-21 7-6 14 3m29 15 13-13 3-13 10 13m30 7 12 3 5 9m66 43 16 1m-274 3 29 1"/>
+      </g>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header class="navbar">
+    <a class="brand" href="#home" aria-label="SUBSITE 首页">
+      <svg viewBox="0 0 44 36" aria-hidden="true" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 14 1 12m8-5L6 4m14 1V1m10 6 3-4m4 10 4-2"/>
+        <path fill="#ffd263" d="M6 22a15 15 0 0 1 30 0Z"/>
+        <path fill="#84bd8a" d="M2 20q12-4 22 2 11-4 18-2v12H2Z"/>
+        <path fill="#fff6dc" d="M20 20q9 2 1 5t-1 7h13q-11-4-6-6 6-4-7-6Z"/>
+      </svg>
+      <span>SUBSITE</span>
+    </a>
+    <nav aria-label="沿路导航">
+      <a href="#experience">个人经历</a><a href="#projects">项目经历</a><a href="#social">兴趣社交</a>
+    </nav>
+    <div class="actions">
+      <!-- 联系弹窗共用此 GitHub 主页地址。 -->
+      <a class="github" aria-label="GitHub 主页（新窗口打开）" href="https://github.com/sushawn7-prog" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+      <button class="contact" aria-haspopup="dialog">联系我</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-label="欢迎来到小镇">
+      <!-- 原画底部按原比例居中铺设，上方的印刷名片和字标由独立图层接管。 -->
+      <div class="sky" aria-hidden="true">
+        <svg class="clouds" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMin slice">
+          <g fill="#fffbe0" stroke="#565568" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-15 68q78 3 80 66l23 12q27 9 66 4 32-58 89-40 64-13 86 33 17-4 25 13 18-8 28 3 18 1 44 13-28 1-37 11l-15-1q18 15-8 27l-51 10q42-1 83-2 47-49 87-14l26 32q58-5 57 30l39 13q44 1 93 27-52-4-92 4l-99 1q-47 23-96-4l-32 7-43-11-42 7-58-3-39 19-81 11-73-15L-15 329Z"/>
+            <path stroke="none" fill="#bec7e2" d="M-5 199q21-13 67 7l-23 2q-21 2-44 23Zm118 25q23-1 25-31 18-26 47 6 40-13 42 11l42 14q6 53 78 32l36 5q37-4 56-31 22 8 25-10 20 12 33 17-31-40-53-23l-57 16-46 9q-34 6-48-15l-25-4 2 12-35 7-50-8-44 13-22-7Z"/>
+            <path stroke="none" fill="#cdd1e6" d="M-5 255q59 25 81 1 31 1 87 31l41-9 68 13q77-22 99-12l23 13q13 9 59 5 41 15 65-14l33-7 3-21q11 26 33 25l20 6 76 16-90 5-94-1q-45 23-94-4l-32 7-43-11-42 7-58-3-39 19-81 11-73-15L-5 325Z"/>
+            <path d="M1067 270q38-2 48-10 35-2 68 3 44-9 81-6 19-15 77-13 46-18 82-11 17-9 37 11 29-23 54-7l-12-12q-72 7-95-2 31-16 63-16 31-18 57-13-3-36 87-36v124l-62 7-113-2 18-12-58-12-54 7 10 6-120 1-82 2-32-7Z"/>
+            <path fill="#c6cbe3" stroke="none" d="M1127 269q43-1 94 1 44-6 83-1l48-13 49-4 31 8q36-9 52-31l27 12q28 1 34-24l20 12 43-1v48l-55 10-99-1 22-12-77-13-55 8-30 4-103 4Z"/>
+          </g>
+        </svg>
+        <div class="sun"></div>
+        <svg class="swifts" viewBox="0 0 126 58" fill="none" stroke="#494358" stroke-width="2.3" stroke-linecap="round">
+          <path d="M4 24q13-5 24 5 8-13 23-14m19 23q9-3 18 6 3-9 12-12M96 8q6 0 10 5 5-7 15-7"/>
+        </svg>
+      </div>
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="brand-art">
+        <h1>
+          <button class="title-trigger" aria-label="Su shawn / SUBSITE，点击触发漫画特效">
+          <!-- 用 SVG 窗口仅显示原作的立体字标，蓝色天空以色差透明化。 -->
+          <svg aria-hidden="true" class="wordmark" viewBox="894 168 1082 578">
+            <defs>
+              <clipPath id="lettering"><path d="M897 583L966 544H1135L1103 465H1063V169H1360V180H1905V393L1810 427L1970 477V706L1393 742H897Z"/></clipPath>
+              <filter id="sky-key" x="894" y="168" width="1082" height="578" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  8 0 -8 1 .55"/>
+              </filter>
+            </defs>
+            <image href="assets/town.jpg" width="2720" height="1530" clip-path="url(#lettering)" filter="url(#sky-key)"/>
+          </svg>
+          </button>
+          <span class="effects" aria-hidden="true"></span>
+        </h1>
+        <!-- 替换个人签名 -->
+        <p class="motto">写代码，做电路，收集沿途的好天气。</p>
+      </div>
+      <div class="arrival">
+        <div class="breeze">
+          <div class="hold">
+          <article class="id-card" aria-label="Su shawn 的个人介绍卡">
+            <div class="face front">
+              <div class="id-head"><strong>ID-CARD</strong><span>个人介绍卡</span><code>NO. 024-8891-CAT</code></div>
+              <div class="identity">
+                <button class="avatar" aria-label="戳一戳小绿" title="戳一戳我！">
+                  <img src="assets/avatar.webp" alt="" width="140" height="140">
+                  <span>PROFILE</span>
+                </button>
+                <!-- 替换下列个人资料 -->
+                <dl>
+                  <div><dt>姓名 <small>NAME</small></dt><dd>Su shawn</dd></div>
+                  <div><dt>坐标 <small>LOCATION</small></dt><dd>重庆 · 中国</dd></div>
+                  <div><dt>专业 <small>MAJOR</small></dt><dd>控制工程 · 硕士在读</dd></div>
+                </dl>
+              </div>
+              <div class="id-foot"><i class="barcode"></i><button class="turn" data-turn><svg class="icon"><use href="#flip"/></svg>翻转背面</button></div>
+            </div>
+            <div class="face back" inert aria-hidden="true">
+              <div class="id-head"><strong>ID-CARD</strong><span>技能与联系</span><code>NO. 024-8891-CAT</code></div>
+              <div class="skills">
+                <h3>Su shawn <small> / 重庆邮电大学</small></h3>
+                <p><span>STM32</span><span>C / C++</span><span>电机控制</span><span>电力电子</span></p>
+                <!-- 联系弹窗共用此邮箱链接。 -->
+                <a href="mailto:sushawn7@gmail.com">sushawn7@gmail.com ↗</a>
+              </div>
+              <div class="id-foot"><i class="barcode"></i><button class="turn" data-turn><svg class="icon"><use href="#flip"/></svg>回到正面</button></div>
+            </div>
+          </article>
+          </div>
+        </div>
+      </div>
+      <div class="directions">
+        <!-- 每个 .badge 均可直接换成 <img class="badge" src="..." alt=""> -->
+        <a href="#experience">个人经历
+          <svg class="badge brooch" viewBox="0 0 64 72" aria-hidden="true">
+            <defs>
+              <linearGradient id="brass" x2=".6" y2="1">
+                <stop stop-color="#805124"/><stop offset=".22" stop-color="#ffe594"/><stop offset=".42" stop-color="#af7530"/><stop offset=".69" stop-color="#ffe0a0"/><stop offset="1" stop-color="#875124"/>
+              </linearGradient>
+              <radialGradient id="enamel" cx=".28" cy=".19" r=".83">
+                <stop stop-color="#e6fcff"/><stop offset=".32" stop-color="#79d4f5"/><stop offset=".73" stop-color="#3280b0"/><stop offset="1" stop-color="#183450"/>
+              </radialGradient>
+            </defs>
+            <g stroke="#38291d" stroke-width="1.8" stroke-linejoin="round">
+              <path fill="url(#brass)" d="M32 2 43 5 45 9 52 11 59 23 58 31 62 38 57 51 52 53 50 60 39 67 32 66 25 67 14 60 12 53 7 51 2 38 6 31 5 23 12 11 19 9 21 5Z"/>
+              <ellipse cx="32" cy="35" rx="25" ry="30" fill="#704d28" stroke="#f6cf84" stroke-dasharray="3 2" stroke-width="3"/>
+              <ellipse cx="32" cy="35" rx="22" ry="27" fill="url(#brass)"/>
+              <path fill="#262236" d="M21 24Q20 12 32 12T43 24Z"/>
+              <path fill="url(#enamel)" d="M32 26C11 4 1 53 31 58Q40 48 32 26ZM32 26C53 4 63 53 33 58Z"/>
+              <path fill="none" d="M26 18q-9-5-5-8m17 8q9-5 5-8"/>
+            </g>
+            <g fill="#191932">
+              <circle cx="23" cy="30" r="4"/><circle cx="41" cy="30" r="4"/>
+              <ellipse cx="23" cy="43" rx="3.8" ry="4.6"/><ellipse cx="41" cy="43" rx="3.8" ry="4.6"/>
+            </g>
+            <path d="M16 32Q17 21 24 22M37 24Q43 19 47 24M27 16l2-1" fill="none" stroke="#fffce1" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="#projects">项目经历
+          <svg class="badge mask" viewBox="0 0 64 72" aria-hidden="true">
+            <defs>
+              <linearGradient id="stone"><stop stop-color="#514f4a"/><stop offset=".24" stop-color="#d2ccc1"/><stop offset=".45" stop-color="#f4ead6"/><stop offset=".58" stop-color="#9b9995"/><stop offset=".85" stop-color="#666562"/><stop offset="1" stop-color="#c4bdb3"/></linearGradient>
+            </defs>
+            <g stroke="#272328" stroke-linejoin="round" stroke-linecap="round">
+              <path stroke-width="2.6" fill="url(#stone)" d="M9 18 17 7 29 2 43 4 53 12 56 25 51 48 45 59 36 68 27 69 14 57 10 44 7 31Z"/>
+              <path fill="#454341" opacity=".7" d="m8 31 15 11-4 10-8-9Zm47-6L41 43l2 10 8-7ZM34 6l-2 34 5-7 10-7-12 2 7-12Z"/>
+              <path fill="none" stroke-width="2" d="M11 23q7-15 15-10t-3 9q-5-5 1-5m7-12-1 16-4 5-8-2-5 3m26-3 7-5-6-5 4-4 6 7m-37 23 9 7-3 8m31-17-9 9 2 7"/>
+              <path fill="#201f21" d="m12 27 16 5-2 5-10-3zm39-1-16 6 3 5 10-4zM22 53l9-3 10 3-8 3-6-1Z"/>
+              <path fill="#ddd8cb" d="m31 31-6 13 6 3 6-3-3-9"/>
+              <path fill="none" stroke-width="1.7" d="m24 44 5 2m10-3-6 3m-9 12 8 2 7-3M13 35l7 5m28-5-5 4m-12 25 5-2"/>
+              <path stroke="#fffcee" stroke-width="2.2" d="m14 17 5-6 8-3m-3 18 3 2m-8 12 4 2m5 1 2-5"/>
+            </g>
+          </svg>
+        </a>
+        <a href="#social">兴趣社交
+          <svg class="badge ball" viewBox="0 0 64 72" aria-hidden="true">
+            <defs>
+              <radialGradient id="steel" cx=".29" cy=".25" r=".77">
+                <stop stop-color="#ecf5b2"/><stop offset=".22" stop-color="#9cb767"/><stop offset=".56" stop-color="#547444"/><stop offset=".89" stop-color="#163126"/><stop offset="1" stop-color="#536e49"/>
+              </radialGradient>
+              <path id="grooves" d="m27 20 15 4 4 14-12 10-15-6-2-13Zm0 0L24 10l11-4m7 18 9-7-4-6m-1 27 11 3 4-11M34 48l2 10 13 1m-30-17-9 5 5 10m2-28L7 26 5 36m2-10 7-12 10-4m27 7 8 9m-2 15-8 14M36 58l-10 5-10-6M10 47l-6-8"/>
+            </defs>
+            <circle cx="32" cy="35" r="30" fill="url(#steel)" stroke="#1b2120" stroke-width="2.6"/>
+            <g fill="none" stroke-linejoin="round">
+              <use href="#grooves" stroke="#192a1c" stroke-width="3.9"/>
+              <use href="#grooves" transform="translate(.8 1)" stroke="#d2e39d" opacity=".75" stroke-width="1.1"/>
+              <path d="M9 29Q15 8 36 8M21 32l2-4 5-4m21-3 3 5" stroke="#ffffd7" stroke-width="2.3" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="route">
+      <div class="road" aria-hidden="true">
+        <svg class="junction" viewBox="0 0 2720 580" preserveAspectRatio="none"></svg>
+        <div class="straight"><i></i><i></i></div>
+      </div>
+      <div class="bridge" aria-hidden="true">
+        <div class="feather"></div>
+        <!-- 左侧树影从原画向下延续，使用不规则叶缘跨过画幅边界。 -->
+        <svg class="verge" viewBox="0 0 450 300">
+          <defs>
+            <linearGradient id="tree-shadow" x2=".7" y2=".7">
+              <stop stop-color="#354e79"/><stop offset="1" stop-color="#566795"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#tree-shadow)" d="M0 57 26 65 34 59 69 79 102 57 134 62 142 73 166 67 171 79 206 70 238 85 263 61 296 86 320 79 338 90 363 80 409 98 363 115 319 132 297 132 280 142 249 140 233 161 210 162 192 178 160 184 139 200 109 199 89 212 63 212 42 232 0 257Z"/>
+          <path fill="#263956" d="m0 86 23 11 16-12 32 11 23-14 19 9 36-8-2 17 26 7-38 8-16 18-11-10-23 22-30 3-23 23-32-1Zm166 65 14-18 21-1 15-16 24 7 9-18 22 4 25-9 24 8 30-5-16 12-55 15-26-2-16 17-24-3-6 12Z"/>
+          <path fill="#6b89ad" d="m0 174 18-12 22 3 8-13 23-3 18-17 21-3-15 15-13 21-28 4-20 17-34 9ZM121 80l13-5 17 5 6-6 17 19-26-4-20 11Zm100 19 16-2 8-18 11 11 16-4 8 12-20-5-11 16Z"/>
+          <path stroke="#202032" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M409 96 363 115 319 132 297 132 280 142 249 140 233 161 210 162 192 178 160 184 139 200 109 199 89 212 63 212 42 232 0 257"/>
+        </svg>
+        <svg class="hedge left" viewBox="0 0 310 152"><use href="#hedge"/></svg>
+        <svg class="hedge right" viewBox="0 0 310 152"><use href="#hedge"/></svg>
+      </div>
+      <section id="experience" class="stop">
+        <div class="signboard">
+          <span class="station">01</span><h2>个人经历<small>EXPERIENCE</small></h2>
+        </div>
+        <!-- 个人经历，可在这里补充时间与学校。 -->
+        <article class="education panel">
+          <div><span class="eyebrow">硕士在读</span><h3>重庆邮电大学 · 控制工程</h3></div>
+          <p>我对电机控制和电力电子很感兴趣。平时喜欢用 STM32 写程序、搭电路，看看实际波形和推导的结果差在哪里。</p>
+        </article>
+      </section>
+      <section id="projects" class="stop">
+        <div class="signboard">
+          <span class="station">02</span><h2>项目经历<small>PROJECTS</small></h2>
+        </div>
+        <div class="filters" role="group" aria-label="作品分类"></div>
+        <div class="projects"></div>
+      </section>
+      <section id="social" class="stop">
+        <div class="signboard">
+          <span class="station">03</span><h2>兴趣社交<small>MESSAGE WALL</small></h2>
+        </div>
+        <div class="wall-grid">
+          <form id="composer" class="panel">
+            <label for="words">小镇留言墙 <svg class="icon"><use href="#plane"/></svg></label>
+            <div class="writing">
+              <textarea id="words" maxlength="140" required placeholder="今天路上遇到了什么？"></textarea>
+              <output id="length" for="words">0 / 140</output>
+            </div>
+            <input id="author" maxlength="16" aria-label="署名，选填" placeholder="署名（选填）" autocomplete="off">
+            <div class="form-row">
+              <fieldset><legend class="sr">选择纸条颜色</legend></fieldset>
+              <button type="submit" class="post">贴上去 <svg class="icon ne"><use href="#arrow"/></svg></button>
+            </div>
+            <small id="storage-info">纸条只保存在当前浏览器。</small>
+          </form>
+          <div class="notes" aria-label="路边纸条" aria-live="polite"></div>
+        </div>
+      </section>
+      <footer><span>© Su shawn · SUBSITE</span><a href="#home">回到起点 ↑</a></footer>
+    </div>
+  </main>
+  <dialog aria-labelledby="dialog-title" class="panel">
+    <button aria-label="关闭" class="dismiss"><svg class="icon"><use href="#close"/></svg></button>
+    <div id="detail"></div>
+  </dialog>
+  <div role="status" class="toast"></div>
+</body>
+</html>

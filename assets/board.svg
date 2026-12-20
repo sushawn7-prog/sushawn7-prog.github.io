@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 295" fill="none" stroke="#2b2330" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#f7be95" stroke="none" d="M0 0h460v295H0z"/>
+<g opacity=".75" stroke="none" fill="#fff7db"><circle cx="365" cy="65" r="39"/>
+<path d="M0 77q8-24 35-17 19-35 45 0 25-5 30 9l63 10H0zm321 21 40-7q22-25 43-5 18-26 56-19v31z"/></g>
+<path d="M0 226q86-40 166-11t164-14l130 17v77H0Z" stroke="none" fill="#fff0c6" opacity=".58"/>
+<path d="M24 248h130m152-23h122m-196 52h90M31 211h54" opacity=".38" stroke-width="2"/>
+<ellipse cx="230" cy="240" rx="148" ry="15" fill="#916073" stroke="none" opacity=".42"/>
+<g transform="translate(6 -1) rotate(-10 215 150)">
+<path d="m67 133 228-39 87 107v16l-228 34-87-102Z" fill="#29615a"/>
+<path d="m67 133 228-39 87 107-228 34Z" fill="#72bb8d"/>
+<path d="m149 169 63-10 32 37 72-13m-215-39 31 41 48-8 25 29m43-87 23 29 37-5 28 33" stroke="#ffda78" fill="none"/>
+<g fill="#fff0c9"><circle cx="85" cy="139" r="5"/><circle cx="161" cy="221" r="5"/><circle cx="352" cy="192" r="5"/></g>
+<path d="M116 76v54a28 12 0 0 0 56 0V76Z" fill="#4d5a7a"/><ellipse cx="144" cy="76" rx="28" ry="12" fill="#ffeac7"/>
+<path d="M125 83v45" stroke="#bebdcf" stroke-width="7"/>
+<path d="M185 98v36a46 24 0 0 0 92 0V98Z" fill="#be5f54"/>
+<ellipse cx="231" cy="98" rx="46" ry="24" fill="#ffac57"/>
+<ellipse cx="231" cy="98" rx="20" ry="9" fill="#592f39"/>
+<path d="m211 94-18-7m25 3-11-12m20 11-2-15m13 15 9-13m0 15 15-9m-12 15 24-5m-24 10 25 6v27m-32-30 21 10v34m-29-42 11 14v34m-20-47 2 14v35m-11-52-6 16v36m-1-56-16 17v34m15-53-29 10v33"/>
+<path fill="#403954" d="m177 177 63-9 24 29-65 10Z"/>
+<path d="m189 173-6-9m19 7-6-8m19 6-6-9m19 8-6-10m-11 48 6 9m7-10 6 8m7-10 6 9m7-11 6 9"/>
+<path d="M294 144v-29l38-6 20 24v29l-38 6Z" fill="#87adce"/><path d="m294 115 20 23 38-5m-38 5v30"/>
+<circle cx="327" cy="151" r="5"/><circle cx="340" cy="148" r="5"/></g>
+<g fill="#fff9da" stroke-width="3"><path d="M71 112q3 19 16 20-14 2-16 20-2-19-16-20 15-2 16-20Zm335 31q1 13 12 15-11 2-12 15-2-13-13-15 12-2 13-15Z"/></g>
+</svg>
