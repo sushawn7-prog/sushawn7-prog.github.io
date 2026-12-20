@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#83bee3">
-  <meta name="description" content="Su shawn 的小镇公路，沿途看看控制工程作品，留一张纸条。">
-  <title>Su shawn · SUBSITE 小镇公路</title>
-  <link rel="icon" href="assets/sprout.svg">
-  <link rel="preload" href="assets/town.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <title>小镇公路 · SUBSITE · Su shawn</title>
+  <link rel="icon" href="./assets/sprout.svg">
+  <link rel="preload" href="./assets/town.jpg" as="image">
+  <link rel="stylesheet" href="./common.css">
+  <link rel="stylesheet" href="./home.css">
+  <script defer src="./common.js"></script>
+  <script defer src="./home.js"></script>
 </head>
-<body>
+<body id="top" class="index">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="flip" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 0-16-5L3 9m0-6v6h6m-6 4a9 9 0 0 0 16 5l2-3m0 6v-6h-6"/></symbol>
     <!-- 共用的漫画字形与排线，不依赖日文字体。 -->
     <defs>
@@ -42,33 +42,23 @@
         <path stroke="#23243b" stroke-width="3" fill="none" d="m37 94 12 5 5-7m34-21 7-6 14 3m29 15 13-13 3-13 10 13m30 7 12 3 5 9m66 43 16 1m-274 3 29 1"/>
       </g>
     </symbol>
-    <symbol id="plane" viewBox="0 0 24 24"><path d="m2 10 20-8-8 20-3-9-9-3Zm9 3L22 2"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   </svg>
   <header class="navbar">
-    <a class="brand" href="#home" aria-label="SUBSITE 首页">
-      <svg viewBox="0 0 44 36" aria-hidden="true" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 14 1 12m8-5L6 4m14 1V1m10 6 3-4m4 10 4-2"/>
-        <path fill="#ffd263" d="M6 22a15 15 0 0 1 30 0Z"/>
-        <path fill="#84bd8a" d="M2 20q12-4 22 2 11-4 18-2v12H2Z"/>
-        <path fill="#fff6dc" d="M20 20q9 2 1 5t-1 7h13q-11-4-6-6 6-4-7-6Z"/>
-      </svg>
+    <a class="brand" href="#home" aria-label="SUBSITE，点击触发漫画特效">
+      <img src="./assets/sunrise.svg" width="38" alt="">
       <span>SUBSITE</span>
     </a>
-    <nav aria-label="沿路导航">
-      <a href="#experience">个人经历</a><a href="#projects">项目经历</a><a href="#social">兴趣社交</a>
+    <nav aria-label="主导航">
+      <a href="./experience.html">个人经历</a><a href="./projects.html">项目经历</a><a href="./social.html">兴趣社交</a>
     </nav>
     <div class="actions">
       <!-- 联系弹窗共用此 GitHub 主页地址。 -->
       <a class="github" aria-label="GitHub 主页（新窗口打开）" href="https://github.com/sushawn7-prog" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-        </svg>
+        <img src="./assets/github.svg" width="25" alt="">
       </a>
       <button class="contact" aria-haspopup="dialog">联系我</button>
     </div>
   </header>
-
   <main>
     <section id="home" class="hero" aria-label="欢迎来到小镇">
       <!-- 原画底部按原比例居中铺设，上方的印刷名片和字标由独立图层接管。 -->
@@ -99,7 +89,7 @@
                 <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  8 0 -8 1 .55"/>
               </filter>
             </defs>
-            <image href="assets/town.jpg" width="2720" height="1530" clip-path="url(#lettering)" filter="url(#sky-key)"/>
+            <image href="./assets/town.jpg" width="2720" height="1530" clip-path="url(#lettering)" filter="url(#sky-key)"/>
           </svg>
           </button>
           <span class="effects" aria-hidden="true"></span>
@@ -115,7 +105,7 @@
               <div class="id-head"><strong>ID-CARD</strong><span>个人介绍卡</span><code>NO. 024-8891-CAT</code></div>
               <div class="identity">
                 <button class="avatar" aria-label="戳一戳小绿" title="戳一戳我！">
-                  <img src="assets/avatar.webp" alt="" width="140" height="140">
+                  <img src="./assets/avatar.webp" alt="" width="140" height="140">
                   <span>PROFILE</span>
                 </button>
                 <!-- 替换下列个人资料 -->
@@ -132,7 +122,6 @@
               <div class="skills">
                 <h3>Su shawn <small> / 重庆邮电大学</small></h3>
                 <p><span>STM32</span><span>C / C++</span><span>电机控制</span><span>电力电子</span></p>
-                <!-- 联系弹窗共用此邮箱链接。 -->
                 <a href="mailto:sushawn7@gmail.com">sushawn7@gmail.com ↗</a>
               </div>
               <div class="id-foot"><i class="barcode"></i><button class="turn" data-turn><svg class="icon"><use href="#flip"/></svg>回到正面</button></div>
@@ -141,9 +130,9 @@
           </div>
         </div>
       </div>
-      <div class="directions">
-        <!-- 每个 .badge 均可直接换成 <img class="badge" src="..." alt=""> -->
-        <a href="#experience">个人经历
+      <div class="directions" id="hero-nav">
+
+        <a href="./experience.html">个人经历
           <svg class="badge brooch" viewBox="0 0 64 72" aria-hidden="true">
             <defs>
               <linearGradient id="brass" x2=".6" y2="1">
@@ -168,7 +157,7 @@
             <path d="M16 32Q17 21 24 22M37 24Q43 19 47 24M27 16l2-1" fill="none" stroke="#fffce1" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         </a>
-        <a href="#projects">项目经历
+        <a href="./projects.html">项目经历
           <svg class="badge mask" viewBox="0 0 64 72" aria-hidden="true">
             <defs>
               <linearGradient id="stone"><stop stop-color="#514f4a"/><stop offset=".24" stop-color="#d2ccc1"/><stop offset=".45" stop-color="#f4ead6"/><stop offset=".58" stop-color="#9b9995"/><stop offset=".85" stop-color="#666562"/><stop offset="1" stop-color="#c4bdb3"/></linearGradient>
@@ -184,7 +173,7 @@
             </g>
           </svg>
         </a>
-        <a href="#social">兴趣社交
+        <a href="./social.html">兴趣社交
           <svg class="badge ball" viewBox="0 0 64 72" aria-hidden="true">
             <defs>
               <radialGradient id="steel" cx=".29" cy=".25" r=".77">
@@ -225,51 +214,64 @@
         <svg class="hedge left" viewBox="0 0 310 152"><use href="#hedge"/></svg>
         <svg class="hedge right" viewBox="0 0 310 152"><use href="#hedge"/></svg>
       </div>
-      <section id="experience" class="stop">
-        <div class="signboard">
+      <section class="stop experience-stop">
+        <div class="signboard panel">
           <span class="station">01</span><h2>个人经历<small>EXPERIENCE</small></h2>
         </div>
         <!-- 个人经历，可在这里补充时间与学校。 -->
-        <article class="education panel">
+        <a class="summary panel" href="./experience.html">
           <div><span class="eyebrow">硕士在读</span><h3>重庆邮电大学 · 控制工程</h3></div>
           <p>我对电机控制和电力电子很感兴趣。平时喜欢用 STM32 写程序、搭电路，看看实际波形和推导的结果差在哪里。</p>
-        </article>
+        </a>
       </section>
-      <section id="projects" class="stop">
-        <div class="signboard">
+      <section class="stop project-stop">
+        <div class="signboard panel">
           <span class="station">02</span><h2>项目经历<small>PROJECTS</small></h2>
         </div>
-        <div class="filters" role="group" aria-label="作品分类"></div>
-        <div class="projects"></div>
-      </section>
-      <section id="social" class="stop">
-        <div class="signboard">
-          <span class="station">03</span><h2>兴趣社交<small>MESSAGE WALL</small></h2>
-        </div>
-        <div class="wall-grid">
-          <form id="composer" class="panel">
-            <label for="words">小镇留言墙 <svg class="icon"><use href="#plane"/></svg></label>
-            <div class="writing">
-              <textarea id="words" maxlength="140" required placeholder="今天路上遇到了什么？"></textarea>
-              <output id="length" for="words">0 / 140</output>
+        <div class="previews">
+          <a href="./projects.html" class="preview panel">
+            <img class="cover" src="./assets/motor.svg" width="460" height="295" alt="">
+            <div class="info">
+              <small class="eyebrow">FOC · PMSM</small>
+              <h3>电机里的旋转磁场</h3>
+              <p>从三相电流出发，画出转子眼中的磁场。</p>
             </div>
-            <input id="author" maxlength="16" aria-label="署名，选填" placeholder="署名（选填）" autocomplete="off">
-            <div class="form-row">
-              <fieldset><legend class="sr">选择纸条颜色</legend></fieldset>
-              <button type="submit" class="post">贴上去 <svg class="icon ne"><use href="#arrow"/></svg></button>
+          </a>
+          <a href="./projects.html" class="preview panel">
+            <img class="cover" src="./assets/board.svg" width="460" height="295" alt="">
+            <div class="info">
+              <small class="eyebrow">BUCK-BOOST · LM5175</small>
+              <h3>桌面的恒流电源</h3>
+              <p>沿着电流的方向，读懂升降压电路和反馈回路。</p>
             </div>
-            <small id="storage-info">纸条只保存在当前浏览器。</small>
-          </form>
-          <div class="notes" aria-label="路边纸条" aria-live="polite"></div>
+          </a>
+          <a href="./projects.html" class="preview panel">
+            <img class="cover" src="./assets/rover.svg" width="460" height="295" alt="">
+            <div class="info">
+              <small class="eyebrow">STM32 · C</small>
+              <h3>全向轮小车手记</h3>
+              <p>让三只轮子配合，完成平移、转弯与原地旋转。</p>
+            </div>
+          </a>
         </div>
       </section>
-      <footer><span>© Su shawn · SUBSITE</span><a href="#home">回到起点 ↑</a></footer>
+      <section class="stop social-stop">
+        <div class="signboard panel">
+          <span class="station">03</span><h2>兴趣社交<small>SOCIAL</small></h2>
+        </div>
+        <a class="summary panel" href="./social.html">
+          <div>
+            <span class="eyebrow">INTERESTS · DAILY UPDATES</span>
+            <h3>我的兴趣与日常</h3>
+          </div>
+          <div>
+            <ul class="topics"><li>足球</li><li>健身</li><li>游泳</li><li>旅游</li></ul>
+            <p>从球场上的一脚长传，到下山路上的一片晚霞，随手记下最近的生活。</p>
+          </div>
+        </a>
+      </section>
+      <footer class="panel"><span>© Su shawn · SUBSITE</span><a href="#top">回到顶部 ↑</a></footer>
     </div>
   </main>
-  <dialog aria-labelledby="dialog-title" class="panel">
-    <button aria-label="关闭" class="dismiss"><svg class="icon"><use href="#close"/></svg></button>
-    <div id="detail"></div>
-  </dialog>
-  <div role="status" class="toast"></div>
 </body>
 </html>
